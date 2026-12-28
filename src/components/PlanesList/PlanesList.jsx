@@ -98,10 +98,12 @@ export function PlanesList({ items }) {
                     nameNickname={item.name.nickname}
                     infoCountry={item.info.country}
                     infoYear={item.info.year}
+                    manufacturingStart={item.manufacturing.start}
+                    manufacturingEnd={item.manufacturing.end}
+                    urlActual={item.url.actual}
                     infoPrice={item.info.price}
                     infoDescription={item.info.description}
                     urlPromotional={item.url.promotional}
-                    urlActual={item.url.actual}
                 />
             </li>
         )}

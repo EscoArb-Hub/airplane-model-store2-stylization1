@@ -1,5 +1,7 @@
 import defaultImage from "./default.png" //! Дефолтне зображення
 
+import { differenceInYears, parseISO } from "date-fns";
+
 import { iconSize } from "@/constants/iconSize.js"
 
 // import { SiAnimalplanet } from "react-icons/si";
@@ -53,6 +55,17 @@ function onErrorImg(e) {
     e.target.src = defaultImage;
 };
 
+function diffYears(start, end) {
+    const years = differenceInYears(
+        parseISO(end),
+        parseISO(start)
+    );
+    console.log(years)
+    
+    return years
+}
+
+
 export function PlaneItem({
     nameBrief,
     urlMain = defaultImage,
@@ -61,11 +74,14 @@ export function PlaneItem({
     nameNickname,
     infoCountry,
     infoYear,
+    manufacturingStart,
+    manufacturingEnd,
+    urlActual,
     infoPrice,
     infoDescription,
-    urlPromotional,
-    urlActual
+    urlPromotional
 }) {
+    const diffYearsPlanes = diffYears(manufacturingStart, manufacturingEnd)
     return (
         <>
             <h3
@@ -106,6 +122,7 @@ export function PlaneItem({
             <p className={css.textField}><GiCurlyMask size={28} className={css.icon} />Прізвисько: <span className={css.textFieldValue}>{nameNickname}</span></p>
             <p className={css.textField}><CiGlobe size={28} className={css.icon} />Країна виробник: <span className={css.textFieldValue}>{infoCountry}</span></p>
             <p className={css.textField}><AiOutlineClockCircle size={28} className={css.icon} />Рік випуску: <span className={css.textFieldValue}>{infoYear}</span></p>
+            <p className={css.textField}><TbClockHour4Filled size={28} className={css.icon} />Тривалість виробництва (в роках): <span className={css.textFieldValue}>{diffYearsPlanes}</span></p>
             <p className={css.textField}><GiTimeSynchronization size={28} className={css.icon} />Актуальність: <span className={css.textFieldValue}>{infoYear < 2000 ? "минуле століття" : "сучасний"}</span></p>
             <p className={css.textField}><AiOutlineDollarCircle size={28} className={css.icon} />Ціна: <span className={css.textFieldValue}>{infoPrice}</span></p>
             <p className={css.textField}><AiOutlineInfoCircle size={28} className={css.icon} />Опис: <span className={css.textFieldValue}>{infoDescription}</span></p>
