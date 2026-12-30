@@ -1,8 +1,9 @@
 import defaultImage from "./default.png" //! Дефолтне зображення
 
-import { differenceInYears, parseISO, format } from "date-fns";
-
 import { iconSize } from "@/constants/iconSize.js"
+
+// import { diffYears } from "@/utils/formatDateDuration"
+import { diffYears, getBgColorCSSModule } from "@/utils" // ЦЕ РЕЕКСПОРТ
 
 // import { SiAnimalplanet } from "react-icons/si";
 // /! Бібліотека react-icons
@@ -27,6 +28,8 @@ import { FcTrademark } from "react-icons/fc";
 
 import css from "./PlaneItem.module.css"; //! CSS-модулі
 
+const class1 = getBgColorCSSModule(1935)
+console.log("class1", class1 )
 console.log("iconSixe:", iconSize)
 // iconSize.xs = 56 
 //! Стилі для текстових полів
@@ -55,27 +58,27 @@ function onErrorImg(e) {
     e.target.src = defaultImage;
 };
 
-function diffYears(start, end) {
-    let endDate = ""
-    if (end === "now") {
+// function diffYears(start, end) {
+//     let endDate = ""
+//     if (end === "now") {
 
-        endDate = format(new Date(), "yyyy-MM-dd'T'HH:mm:ss");
+//         endDate = format(new Date(), "yyyy-MM-dd'T'HH:mm:ss");
 
-        const year = differenceInYears(
-            parseISO(endDate),
-            parseISO(start)
-        );
-        console.log('year', year)
-        return year+"+"
-    } else {
+//         const year = differenceInYears(
+//             parseISO(endDate),
+//             parseISO(start)
+//         );
+//         console.log('year', year)
+//         return year+"+"
+//     } else {
 
-        const years = differenceInYears(
-            parseISO(end),
-            parseISO(start)
-        );
-        return years
-    }
-}
+//         const years = differenceInYears(
+//             parseISO(end),
+//             parseISO(start)
+//         );
+//         return years
+//     }
+// }
 
 
 export function PlaneItem({

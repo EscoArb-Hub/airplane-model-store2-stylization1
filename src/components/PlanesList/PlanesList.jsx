@@ -6,7 +6,8 @@ import { PlaneItem } from "@/components/PlaneItem/PlaneItem.jsx"
 
 
 // import { getBgColorBuiltInStyles, getBgColorVanillaCSS, getBgColorCSSModule } from "../../utils/getBackgroundColor.js"
-import { getBgColorBuiltInStyles, getBgColorVanillaCSS, getBgColorCSSModule } from "@/utils/getBackgroundColor.js"
+// import { getBgColorBuiltInStyles, getBgColorVanillaCSS, getBgColorCSSModule } from "@/utils/getBackgroundColor.js"
+import { getBgColorBuiltInStyles, getBgColorVanillaCSS, getBgColorCSSModule } from "@/utils"
 
 import css from "./PlanesList.module.css"; //! CSS-модулі
 
