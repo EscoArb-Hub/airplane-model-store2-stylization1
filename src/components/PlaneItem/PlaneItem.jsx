@@ -1,6 +1,6 @@
 import defaultImage from "./default.png" //! Дефолтне зображення
 
-import { differenceInYears, parseISO } from "date-fns";
+import { differenceInYears, parseISO, format } from "date-fns";
 
 import { iconSize } from "@/constants/iconSize.js"
 
@@ -56,13 +56,25 @@ function onErrorImg(e) {
 };
 
 function diffYears(start, end) {
-    const years = differenceInYears(
-        parseISO(end),
-        parseISO(start)
-    );
-    console.log(years)
-    
-    return years
+    let endDate = ""
+    if (end === "now") {
+
+        endDate = format(new Date(), "yyyy-MM-dd'T'HH:mm:ss");
+
+        const year = differenceInYears(
+            parseISO(endDate),
+            parseISO(start)
+        );
+        console.log('year', year)
+        return year+"+"
+    } else {
+
+        const years = differenceInYears(
+            parseISO(end),
+            parseISO(start)
+        );
+        return years
+    }
 }
 
 
